@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>洛阳赢客网络科技有限公司</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4dabf7;
+            --primary-light: #e7f5ff;
+            --primary-dark: #1864ab;
+            --secondary-color: #339af0;
+            --text-color: #333;
+            --text-light: #666;
+            --bg-color: #f8f9fa;
+            --white: #ffffff;
+            --gray-light: #f1f3f5;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--bg-color);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: 28px;
+        }
+        
+        .logo-text h1 {
+            font-size: 22px;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+        
+        .logo-text p {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 16px;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--primary-color);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+        
+        .admin-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .admin-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* 主要内容区域 */
+        main {
+            margin-top: 80px;
+            min-height: calc(100vh - 180px);
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 32px;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .section-title p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* 英雄区域 */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-light) 0%, #d0ebff 100%);
+            padding: 100px 0;
+            border-radius: 0 0 30px 30px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* 内容卡片 */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-header {
+            background-color: var(--primary-light);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .card-icon {
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+        
+        .card-header h3 {
+            font-size: 20px;
+            color: var(--primary-dark);
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .news-item, .policy-item, .tool-item {
+            border-bottom: 1px solid var(--gray-light);
+            padding: 15px 0;
+        }
+        
+        .news-item:last-child, .policy-item:last-child, .tool-item:last-child {
+            border-bottom: none;
+        }
+        
+        .news-date, .policy-date {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+        
+        .news-title, .policy-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+        }
+        
+        .business-item {
+            text-align: center;
+            padding: 25px 20px;
+        }
+        
+        .business-icon {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .business-item h4 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* 管理员面板 */
+        .admin-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background-color: var(--white);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 2000;
+            transition: var(--transition);
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        .admin-panel.active {
+            right: 0;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .admin-header h3 {
+            color: var(--primary-dark);
+        }
+        
+        .close-admin {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+        
+        .admin-section {
+            margin-bottom: 30px;
+        }
+        
+        .admin-section h4 {
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .btn-secondary {
+            background-color: var(--gray-light);
+            color: var(--text-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e9ecef;
+        }
+        
+        .item-list {
+            margin-top: 15px;
+        }
+        
+        .item-entry {
+            background-color: var(--primary-light);
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .item-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .item-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary-dark);
+            font-size: 16px;
+        }
+        
+        .item-btn.delete {
+            color: #fa5252;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            nav ul {
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            main {
+                margin-top: 140px;
+            }
+            
+            .admin-panel {
+                width: 100%;
+                right: -100%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* 遮罩层 */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1500;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- 遮罩层 -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- 管理员面板 -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h3><i class="fas fa-cogs"></i> 网站内容管理</h3>
+            <button class="close-admin" id="closeAdmin">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="admin-section">
+            <h4><i class="fas fa-newspaper"></i> 最新消息管理</h4>
+            <div class="form-group">
+                <label>新闻标题</label>
+                <input type="text" id="newsTitle" placeholder="输入新闻标题">
+            </div>
+            <div class="form-group">
+                <label>发布日期</label>
+                <input type="date" id="newsDate">
+            </div>
+            <div class="form-group">
+                <label>新闻内容</label>
+                <textarea id="newsContent" placeholder="输入新闻内容"></textarea>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" id="addNews">添加新闻</button>
+                <button class="btn btn-secondary" id="clearNewsForm">清空</button>
+            </div>
+            
+            <div class="item-list" id="newsListAdmin">
+                <!-- 动态生成新闻列表 -->
+            </div>
+        </div>
+        
+        <div class="admin-section">
+            <h4><i class="fas fa-file-alt"></i> 政策发布管理</h4>
+            <div class="form-group">
+                <label>政策标题</label>
+                <input type="text" id="policyTitle" placeholder="输入政策标题">
+            </div>
+            <div class="form-group">
+                <label>发布日期</label>
+                <input type="date" id="policyDate">
+            </div>
+            <div class="form-group">
+                <label>政策内容</label>
+                <textarea id="policyContent" placeholder="输入政策内容"></textarea>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" id="addPolicy">添加政策</button>
+                <button class="btn btn-secondary" id="clearPolicyForm">清空</button>
+            </div>
+            
+            <div class="item-list" id="policyListAdmin">
+                <!-- 动态生成政策列表 -->
+            </div>
+        </div>
+        
+        <div class="admin-section">
+            <h4><i class="fas fa-save"></i> 保存与加载</h4>
+            <div class="form-actions">
+                <button class="btn btn-primary" id="saveAll">保存所有更改</button>
+                <button class="btn btn-secondary" id="loadDefault">加载默认数据</button>
+                <button class="btn btn-secondary" id="exportData">导出数据</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 主页面 -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-network-wired"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>洛阳赢客网络科技有限公司</h1>
+                    <p>领先的网络科技解决方案提供商</p>
+                </div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active">首页</a></li>
+                    <li><a href="#news">最新消息</a></li>
+                    <li><a href="#policy">政策发布</a></li>
+                    <li><a href="#business">业务板块</a></li>
+                    <li><a href="#tools">企业工具</a></li>
+                </ul>
+            </nav>
+            
+            <button class="admin-btn" id="openAdmin">
+                <i class="fas fa-edit"></i> 内容管理
+            </button>
+        </div>
+    </header>
+    
+    <main>
+        <!-- 首页/英雄区域 -->
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>创新科技，驱动未来</h1>
+                <p>洛阳赢客网络科技有限公司致力于为企业提供全面的网络科技解决方案，包括软件开发、云计算服务、数字化转型咨询以及企业IT工具开发，助力企业在数字化时代取得成功。</p>
+                <button class="admin-btn" id="scrollToBusiness">
+                    <i class="fas fa-rocket"></i> 了解我们的业务
+                </button>
+            </div>
+        </section>
+        
+        <!-- 最新消息 -->
+        <section id="news">
+            <div class="container">
+                <div class="section-title">
+                    <h2>最新消息</h2>
+                    <p>了解公司最新动态和行业资讯</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            <h3>公司新闻</h3>
+                        </div>
+                        <div class="card-body" id="newsContentArea">
+                            <!-- 动态加载新闻内容 -->
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h3>活动预告</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="news-item">
+                                <div class="news-date">2023年11月20日</div>
+                                <div class="news-title">数字化转型研讨会</div>
+                                <p>探讨企业数字化转型的最佳实践与案例分享，欢迎各行业代表参加。</p>
+                            </div>
+                            <div class="news-item">
+                                <div class="news-date">2023年12月5日</div>
+                                <div class="news-title">网络安全培训</div>
+                                <p>为企业IT人员提供最新网络安全防护知识培训，提升企业安全防护能力。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 政策发布 -->
+        <section id="policy">
+            <div class="container">
+                <div class="section-title">
+                    <h2>政策发布</h2>
+                    <p>国家及行业相关政策与规范</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <h3>行业政策</h3>
+                        </div>
+                        <div class="card-body" id="policyContentArea">
+                            <!-- 动态加载政策内容 -->
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-gavel"></i>
+                            </div>
+                            <h3>法规标准</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="policy-item">
+                                <div class="policy-date">2023年10月15日</div>
+                                <div class="policy-title">网络安全法实施条例更新</div>
+                                <p>国家网信办发布最新网络安全法实施条例，对企业数据安全提出更高要求。</p>
+                            </div>
+                            <div class="policy-item">
+                                <div class="policy-date">2023年9月28日</div>
+                                <div class="policy-title">个人信息保护指南</div>
+                                <p>工信部发布个人信息保护技术指南，规范企业个人信息处理流程。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 业务板块 -->
+        <section id="business">
+            <div class="container">
+                <div class="section-title">
+                    <h2>业务板块</h2>
+                    <p>我们提供的核心产品与服务</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="card business-item">
+                        <div class="business-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h4>软件开发</h4>
+                        <p>定制化企业软件、移动应用、Web平台开发，满足企业个性化需求。</p>
+                    </div>
+                    
+                    <div class="card business-item">
+                        <div class="business-icon">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <h4>云计算服务</h4>
+                        <p>提供安全可靠的云服务器、云存储及云解决方案，助力企业数字化转型。</p>
+                    </div>
+                    
+                    <div class="card business-item">
+                        <div class="business-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>网络安全</h4>
+                        <p>全方位网络安全防护方案，包括风险评估、漏洞扫描和安全加固服务。</p>
+                    </div>
+                    
+                    <div class="card business-item">
+                        <div class="business-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>数据分析</h4>
+                        <p>大数据分析与可视化服务，帮助企业挖掘数据价值，优化决策流程。</p>
+                    </div>
+                    
+                    <div class="card business-item">
+                        <div class="business-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h4>人工智能</h4>
+                        <p>AI解决方案开发，包括机器学习、自然语言处理和智能推荐系统。</p>
+                    </div>
+                    
+                    <div class="card business-item">
+                        <div class="business-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h4>技术支持</h4>
+                        <p>7×24小时专业技术支持与IT咨询服务，确保企业系统稳定运行。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 企业工具 -->
+        <section id="tools">
+            <div class="container">
+                <div class="section-title">
+                    <h2>企业工具</h2>
+                    <p>免费实用工具，助力企业运营</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <h3>项目管理工具</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="tool-item">
+                                <h4>任务协作平台</h4>
+                                <p>在线任务分配与进度跟踪工具，提升团队协作效率。</p>
+                                <a href="#" style="color: var(--primary-color);">立即使用 →</a>
+                            </div>
+                            <div class="tool-item">
+                                <h4>甘特图生成器</h4>
+                                <p>可视化项目进度计划工具，轻松创建项目时间线。</p>
+                                <a href="#" style="color: var(--primary-color);">立即使用 →</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <h3>数据分析工具</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="tool-item">
+                                <h4>数据可视化仪表盘</h4>
+                                <p>将企业数据转化为直观的图表和报告，支持多数据源接入。</p>
+                                <a href="#" style="color: var(--primary-color);">立即使用 →</a>
+                            </div>
+                            <div class="tool-item">
+                                <h4>报表生成器</h4>
+                                <p>自定义企业报表模板，自动生成业务数据报告。</p>
+                                <a href="#" style="color: var(--primary-color);">立即使用 →</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <h3>安全工具</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="tool-item">
+                                <h4>密码强度检测</h4>
+                                <p>检测密码安全性，提供密码强度建议，增强账户安全。</p>
+                                <a href="#" style="color: var(--primary-color);">立即使用 →</a>
+                            </div>
+                            <div class="tool-item">
+                                <h4>网络安全自查</h4>
+                                <p>企业网络安全风险评估工具，发现潜在安全漏洞。</p>
+                                <a href="#" style="color: var(--primary-color);">立即使用 →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>洛阳赢客网络科技有限公司</h3>
+                    <p>致力于为企业提供创新的网络科技解决方案，助力企业在数字化时代取得成功。</p>
+                    <p style="margin-top: 15px;">
+                        <i class="fas fa-map-marker-alt"></i> 河南省洛阳市洛龙区科技园路88号
+                    </p>
+                    <p><i class="fas fa-phone"></i> 0379-12345678</p>
+                    <p><i class="fas fa-envelope"></i> info@yingke.com</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#news">最新消息</a></li>
+                        <li><a href="#policy">政策发布</a></li>
+                        <li><a href="#business">业务板块</a></li>
+                        <li><a href="#tools">企业工具</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>业务范围</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">软件开发</a></li>
+                        <li><a href="#">云计算服务</a></li>
+                        <li><a href="#">网络安全</a></li>
+                        <li><a href="#">数据分析</a></li>
+                        <li><a href="#">人工智能</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>关注我们</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-weixin"></i> 微信公众号</a></li>
+                        <li><a href="#"><i class="fab fa-weibo"></i> 新浪微博</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                        <li><a href="#"><i class="fas fa-rss"></i> 企业博客</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 洛阳赢客网络科技有限公司 版权所有 豫ICP备12345678号</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // 网站数据存储
+        let websiteData = {
+            news: [
+                {
+                    id: 1,
+                    title: "公司成功中标洛阳智慧城市项目",
+                    date: "2023-11-05",
+                    content: "洛阳赢客网络科技有限公司成功中标洛阳市智慧城市二期建设项目，将负责城市大数据平台的核心模块开发。"
+                },
+                {
+                    id: 2,
+                    title: "与华为达成战略合作",
+                    date: "2023-10-22",
+                    content: "公司与华为技术有限公司达成战略合作协议，双方将在云计算和人工智能领域展开深度合作。"
+                },
+                {
+                    id: 3,
+                    title: "荣获省级科技创新企业称号",
+                    date: "2023-10-10",
+                    content: "凭借在网络安全领域的创新成果，公司荣获河南省科技创新示范企业称号。"
+                }
+            ],
+            policies: [
+                {
+                    id: 1,
+                    title: "河南省数字经济促进条例正式实施",
+                    date: "2023-11-01",
+                    content: "《河南省数字经济促进条例》自2023年11月1日起正式实施，为企业数字化转型提供法律保障。"
+                },
+                {
+                    id: 2,
+                    title: "国家鼓励中小企业上云用数赋智",
+                    date: "2023-10-18",
+                    content: "工信部发布通知，继续实施中小企业数字化赋能专项行动，推动企业上云用数赋智。"
+                },
+                {
+                    id: 3,
+                    title: "洛阳市科技创新券政策更新",
+                    date: "2023-10-05",
+                    content: "洛阳市科技局更新科技创新券政策，提高对科技型企业的支持力度，扩大适用范围。"
+                }
+            ]
+        };
+
+        // DOM元素
+        const adminPanel = document.getElementById('adminPanel');
+        const overlay = document.getElementById('overlay');
+        const openAdminBtn = document.getElementById('openAdmin');
+        const closeAdminBtn = document.getElementById('closeAdmin');
+        const newsContentArea = document.getElementById('newsContentArea');
+        const policyContentArea = document.getElementById('policyContentArea');
+        const newsListAdmin = document.getElementById('newsListAdmin');
+        const policyListAdmin = document.getElementById('policyListAdmin');
+        
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            // 加载数据
+            loadDataFromStorage();
+            
+            // 渲染新闻内容
+            renderNewsContent();
+            
+            // 渲染政策内容
+            renderPolicyContent();
+            
+            // 渲染管理员面板的新闻列表
+            renderAdminNewsList();
+            
+            // 渲染管理员面板的政策列表
+            renderAdminPolicyList();
+            
+            // 设置导航点击事件
+            setupNavigation();
+            
+            // 设置管理员面板事件
+            setupAdminPanel();
+            
+            // 设置表单事件
+            setupFormEvents();
+        });
+        
+        // 从本地存储加载数据
+        function loadDataFromStorage() {
+            const savedData = localStorage.getItem('websiteData');
+            if (savedData) {
+                websiteData = JSON.parse(savedData);
+            }
+        }
+        
+        // 保存数据到本地存储
+        function saveDataToStorage() {
+            localStorage.setItem('websiteData', JSON.stringify(websiteData));
+            alert('数据已保存到本地存储！');
+        }
+        
+        // 渲染新闻内容到主页面
+        function renderNewsContent() {
+            newsContentArea.innerHTML = '';
+            
+            websiteData.news.forEach(item => {
+                const newsItem = document.createElement('div');
+                newsItem.className = 'news-item';
+                newsItem.innerHTML = `
+                    <div class="news-date">${formatDate(item.date)}</div>
+                    <div class="news-title">${item.title}</div>
+                    <p>${item.content}</p>
+                `;
+                newsContentArea.appendChild(newsItem);
+            });
+        }
+        
+        // 渲染政策内容到主页面
+        function renderPolicyContent() {
+            policyContentArea.innerHTML = '';
+            
+            websiteData.policies.forEach(item => {
+                const policyItem = document.createElement('div');
+                policyItem.className = 'policy-item';
+                policyItem.innerHTML = `
+                    <div class="policy-date">${formatDate(item.date)}</div>
+                    <div class="policy-title">${item.title}</div>
+                    <p>${item.content}</p>
+                `;
+                policyContentArea.appendChild(policyItem);
+            });
+        }
+        
+        // 渲染管理员面板的新闻列表
+        function renderAdminNewsList() {
+            newsListAdmin.innerHTML = '';
+            
+            websiteData.news.forEach(item => {
+                const newsEntry = document.createElement('div');
+                newsEntry.className = 'item-entry';
+                newsEntry.innerHTML = `
+                    <div>
+                        <strong>${item.title}</strong><br>
+                        <small>${formatDate(item.date)}</small>
+                    </div>
+                    <div class="item-actions">
+                        <button class="item-btn edit" onclick="editNews(${item.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="item-btn delete" onclick="deleteNews(${item.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                newsListAdmin.appendChild(newsEntry);
+            });
+        }
+        
+        // 渲染管理员面板的政策列表
+        function renderAdminPolicyList() {
+            policyListAdmin.innerHTML = '';
+            
+            websiteData.policies.forEach(item => {
+                const policyEntry = document.createElement('div');
+                policyEntry.className = 'item-entry';
+                policyEntry.innerHTML = `
+                    <div>
+                        <strong>${item.title}</strong><br>
+                        <small>${formatDate(item.date)}</small>
+                    </div>
+                    <div class="item-actions">
+                        <button class="item-btn edit" onclick="editPolicy(${item.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="item-btn delete" onclick="deletePolicy(${item.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                policyListAdmin.appendChild(policyEntry);
+            });
+        }
+        
+        // 设置导航点击事件
+        function setupNavigation() {
+            // 导航链接点击事件
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 移除所有active类
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // 添加active类到当前链接
+                    this.classList.add('active');
+                    
+                    // 滚动到对应部分
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // 滚动时更新active导航
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('section');
+                const scrollPos = window.scrollY + 100;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    const sectionId = section.getAttribute('id');
+                    
+                    if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${sectionId}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            });
+            
+            // 滚动到业务板块按钮
+            document.getElementById('scrollToBusiness').addEventListener('click', function() {
+                const businessSection = document.getElementById('business');
+                window.scrollTo({
+                    top: businessSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // 更新导航active状态
+                navLinks.forEach(link => link.classList.remove('active'));
+                document.querySelector('nav a[href="#business"]').classList.add('active');
+            });
+        }
+        
+        // 设置管理员面板事件
+        function setupAdminPanel() {
+            // 打开管理员面板
+            openAdminBtn.addEventListener('click', function() {
+                adminPanel.classList.add('active');
+                overlay.classList.add('active');
+            });
+            
+            // 关闭管理员面板
+            closeAdminBtn.addEventListener('click', closeAdminPanel);
+            overlay.addEventListener('click', closeAdminPanel);
+            
+            // 保存所有更改按钮
+            document.getElementById('saveAll').addEventListener('click', function() {
+                saveDataToStorage();
+                renderNewsContent();
+                renderPolicyContent();
+            });
+            
+            // 加载默认数据按钮
+            document.getElementById('loadDefault').addEventListener('click', function() {
+                if (confirm('这将恢复默认数据，当前数据将丢失。确定要继续吗？')) {
+                    websiteData = {
+                        news: [
+                            {
+                                id: 1,
+                                title: "公司成功中标洛阳智慧城市项目",
+                                date: "2023-11-05",
+                                content: "洛阳赢客网络科技有限公司成功中标洛阳市智慧城市二期建设项目，将负责城市大数据平台的核心模块开发。"
+                            },
+                            {
+                                id: 2,
+                                title: "与华为达成战略合作",
+                                date: "2023-10-22",
+                                content: "公司与华为技术有限公司达成战略合作协议，双方将在云计算和人工智能领域展开深度合作。"
+                            },
+                            {
+                                id: 3,
+                                title: "荣获省级科技创新企业称号",
+                                date: "2023-10-10",
+                                content: "凭借在网络安全领域的创新成果，公司荣获河南省科技创新示范企业称号。"
+                            }
+                        ],
+                        policies: [
+                            {
+                                id: 1,
+                                title: "河南省数字经济促进条例正式实施",
+                                date: "2023-11-01",
+                                content: "《河南省数字经济促进条例》自2023年11月1日起正式实施，为企业数字化转型提供法律保障。"
+                            },
+                            {
+                                id: 2,
+                                title: "国家鼓励中小企业上云用数赋智",
+                                date: "2023-10-18",
+                                content: "工信部发布通知，继续实施中小企业数字化赋能专项行动，推动企业上云用数赋智。"
+                            },
+                            {
+                                id: 3,
+                                title: "洛阳市科技创新券政策更新",
+                                date: "2023-10-05",
+                                content: "洛阳市科技局更新科技创新券政策，提高对科技型企业的支持力度，扩大适用范围。"
+                            }
+                        ]
+                    };
+                    
+                    saveDataToStorage();
+                    renderNewsContent();
+                    renderPolicyContent();
+                    renderAdminNewsList();
+                    renderAdminPolicyList();
+                }
+            });
+            
+            // 导出数据按钮
+            document.getElementById('exportData').addEventListener('click', function() {
+                const dataStr = JSON.stringify(websiteData, null, 2);
+                const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+                
+                const exportFileDefaultName = 'website-data.json';
+                
+                const linkElement = document.createElement('a');
+                linkElement.setAttribute('href', dataUri);
+                linkElement.setAttribute('download', exportFileDefaultName);
+                linkElement.click();
+            });
+        }
+        
+        // 设置表单事件
+        function setupFormEvents() {
+            // 添加新闻按钮
+            document.getElementById('addNews').addEventListener('click', function() {
+                const title = document.getElementById('newsTitle').value.trim();
+                const date = document.getElementById('newsDate').value;
+                const content = document.getElementById('newsContent').value.trim();
+                
+                if (!title || !date || !content) {
+                    alert('请填写所有字段！');
+                    return;
+                }
+                
+                // 生成新ID
+                const newId = websiteData.news.length > 0 
+                    ? Math.max(...websiteData.news.map(item => item.id)) + 1 
+                    : 1;
+                
+                // 添加新新闻
+                websiteData.news.unshift({
+                    id: newId,
+                    title,
+                    date,
+                    content
+                });
+                
+                // 清空表单
+                document.getElementById('newsTitle').value = '';
+                document.getElementById('newsDate').value = '';
+                document.getElementById('newsContent').value = '';
+                
+                // 重新渲染
+                renderAdminNewsList();
+                alert('新闻已添加！');
+            });
+            
+            // 清空新闻表单
+            document.getElementById('clearNewsForm').addEventListener('click', function() {
+                document.getElementById('newsTitle').value = '';
+                document.getElementById('newsDate').value = '';
+                document.getElementById('newsContent').value = '';
+            });
+            
+            // 添加政策按钮
+            document.getElementById('addPolicy').addEventListener('click', function() {
+                const title = document.getElementById('policyTitle').value.trim();
+                const date = document.getElementById('policyDate').value;
+                const content = document.getElementById('policyContent').value.trim();
+                
+                if (!title || !date || !content) {
+                    alert('请填写所有字段！');
+                    return;
+                }
+                
+                // 生成新ID
+                const newId = websiteData.policies.length > 0 
+                    ? Math.max(...websiteData.policies.map(item => item.id)) + 1 
+                    : 1;
+                
+                // 添加新政策
+                websiteData.policies.unshift({
+                    id: newId,
+                    title,
+                    date,
+                    content
+                });
+                
+                // 清空表单
+                document.getElementById('policyTitle').value = '';
+                document.getElementById('policyDate').value = '';
+                document.getElementById('policyContent').value = '';
+                
+                // 重新渲染
+                renderAdminPolicyList();
+                alert('政策已添加！');
+            });
+            
+            // 清空政策表单
+            document.getElementById('clearPolicyForm').addEventListener('click', function() {
+                document.getElementById('policyTitle').value = '';
+                document.getElementById('policyDate').value = '';
+                document.getElementById('policyContent').value = '';
+            });
+        }
+        
+        // 编辑新闻
+        function editNews(id) {
+            const newsItem = websiteData.news.find(item => item.id === id);
+            if (!newsItem) return;
+            
+            document.getElementById('newsTitle').value = newsItem.title;
+            document.getElementById('newsDate').value = newsItem.date;
+            document.getElementById('newsContent').value = newsItem.content;
+            
+            // 删除原项目
+            deleteNews(id, false);
+            
+            alert('新闻已加载到编辑表单，修改后点击"添加新闻"保存更改。');
+        }
+        
+        // 删除新闻
+        function deleteNews(id, showAlert = true) {
+            if (confirm('确定要删除这条新闻吗？')) {
+                websiteData.news = websiteData.news.filter(item => item.id !== id);
+                renderAdminNewsList();
+                if (showAlert) alert('新闻已删除！');
+            }
+        }
+        
+        // 编辑政策
+        function editPolicy(id) {
+            const policyItem = websiteData.policies.find(item => item.id === id);
+            if (!policyItem) return;
+            
+            document.getElementById('policyTitle').value = policyItem.title;
+            document.getElementById('policyDate').value = policyItem.date;
+            document.getElementById('policyContent').value = policyItem.content;
+            
+            // 删除原项目
+            deletePolicy(id, false);
+            
+            alert('政策已加载到编辑表单，修改后点击"添加政策"保存更改。');
+        }
+        
+        // 删除政策
+        function deletePolicy(id, showAlert = true) {
+            if (confirm('确定要删除这条政策吗？')) {
+                websiteData.policies = websiteData.policies.filter(item => item.id !== id);
+                renderAdminPolicyList();
+                if (showAlert) alert('政策已删除！');
+            }
+        }
+        
+        // 关闭管理员面板
+        function closeAdminPanel() {
+            adminPanel.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+        
+        // 格式化日期
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}年${month}月${day}日`;
+        }
+    </script>
+</body>
+</html>
